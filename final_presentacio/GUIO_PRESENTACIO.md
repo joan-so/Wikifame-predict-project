@@ -2,11 +2,11 @@
 
 **Durada prevista: 7 minuts.** Els temps indiquen quan començar i acabar cada diapositiva. Les indicacions en cursiva són per a qui presenta.
 
-## 1. Predicció de pics de visites · 0:00–0:22
+## 1. Predicció de pics de visites · 0:00–0:22 (Victor)
 
 Imagineu que treballeu en un mitjà. Podeu anticipar quins temes despertaran prou interès aquesta setmana per preparar-hi un article avui? Ho hem estudiat amb les visites a 150 articles de la Viquipèdia en anglès i hem simulat què hauria passat si dos mitjans haguessin utilitzat les alertes.
 
-## 2. Anticipar l’inici d’un pic · 0:22–1:05
+## 2. Anticipar l’inici d’un pic · 0:22–1:05 (Victor)
 
 Cada dia prediem si començarà un pic en els set dies següents. Definim un dia alt quan les visites superen el més gran de dos valors: el doble de la mediana o la mediana més tres rangs interquartílics. Tots dos es calculen amb els trenta dies previs. El pic comença el primer dia alt de la ratxa.
 
@@ -18,19 +18,19 @@ En aquest cas, el model va alertar el 12 de novembre. Les visites van superar el
 
 Amb el 2022 construïm l’historial, amb el 2023 i el 2024 entrenem, i el 2025 el dividim entre validació i prova.
 
-## 3. Els cinc dominis · 1:05–1:28
+## 3. Els cinc dominis · 1:05–1:28 (Joan)
 
 *Mostreu els cinc dominis i deixeu que el públic llegeixi els exemples.*
 
 Tenim trenta articles per domini, cent cinquanta en total. Els motius pels quals pugen les visites poden variar molt entre temes. Per això vam voler veure si un model especialitzat en cada domini millorava les prediccions.
 
-## 4. Model global i models per domini · 1:28–1:58
+## 4. Model global i models per domini · 1:28–1:58 (Joan)
 
 *Assenyaleu les dues configuracions.*
 
 Comparem dues configuracions. El model global aprèn dels cent cinquanta articles. Amb els models locals, cada domini té un model que aprèn dels seus trenta articles. En tots dos casos vam provar HistGradientBoosting i Random Forest amb les mateixes finestres de prova.
 
-## 5. Resultats en els 150 articles · 1:58–2:46
+## 5. Resultats en els 150 articles · 1:58–2:46 (Joan)
 
 L’HistGradientBoosting global va obtenir la millor precisió mitjana, o AP, amb un 0,287. Aquesta mètrica ens ajuda a veure si les finestres en què realment comença un pic queden ben situades al rànquing de puntuacions. Només un 8,1 % de les finestres són positives.
 
@@ -38,13 +38,13 @@ Amb el llindar fixat, el global va anticipar 187 dels 307 episodis avaluables i 
 
 Una possible explicació és que, amb cinc vegades més articles, el global veu més exemples de senyals compartits entre dominis, com una pujada recent de visites.
 
-## 6. Cobertura per domini · 2:46–3:20
+## 6. Cobertura per domini · 2:46–3:20 ()
 
 *Assenyaleu la fila d’esport i les dues últimes columnes.*
 
 L’esport és l’únic domini on el model local va cobrir més pics: 110 de 123, davant dels 106 del global. Si mirem l’AP, en esport el global queda lleugerament per davant. La cobertura compta episodis amb el llindar triat, mentre que l’AP resumeix el rendiment de les prediccions diàries quan variem aquest llindar.
 
-## 7. Corbes PR i ROC · 3:20–3:46
+## 7. Corbes PR i ROC · 3:20–3:46 (Joan)
 
 Cada punt correspon a un llindar. La PR compara sensibilitat, o quantes finestres positives detectem, i precisió, o quantes alertes encerten. La ROC compara sensibilitat i taxa de falsos positius.
 
@@ -62,19 +62,19 @@ El gràfic SHAP parteix d’un valor de referència calculat amb dades d’entre
 
 El model local d’esport va alertar sobre l’Australian Open un dia abans del pic, amb un 64,9 % de puntuació i un llindar del 18,6 %. El senyal més fort també va ser la intensitat del trànsit la mateixa setmana de l’any anterior. La freqüència de pics de l’últim any va fer baixar una mica la puntuació.
 
-## 10. Simulació d’una decisió editorial · 4:44–5:18
+## 10. Simulació d’una decisió editorial · 4:44–5:18 (Victor)
 
 Simulem com dos mitjans farien servir el model global. Cada dia revisem els temes per ordre de puntuació. El mitjà actua si arriba al llindar, té pressupost i fa almenys set dies que no actua sobre el mateix tema.
 
 Cada article costa cent euros. Cada encert aporta tres-cents euros al mitjà petit i sis-cents al gran. Triem per a cada mitjà el llindar que dona més saldo en validació.
 
-## 11. Llindars editorials a les corbes PR i ROC · 5:18–5:50
+## 11. Llindars editorials a les corbes PR i ROC · 5:18–5:50 (Joan)
 
 *Assenyaleu els punts dels dos mitjans a la corba PR.*
 
 Aquí situem els llindars editorials sobre les mateixes corbes de prova. Amb poc pressupost convé prioritzar la precisió. Al tall de 0,39, el mitjà petit se situa al 64 % de precisió i al 10 % de sensibilitat. El gran cobra més per encert i es pot permetre abaixar el tall a 0,25. Això implica un 39 % de precisió i un 24 % de sensibilitat. Són mètriques per finestra, abans d’aplicar les regles de publicació.
 
-## 12. Resultats de la simulació · 5:50–6:32
+## 12. Resultats de la simulació · 5:50–6:32 (Joan)
 
 Durant les 26 setmanes de prova, el mitjà petit hauria preparat 51 articles i encertat 23 vegades, amb un saldo de 1.800 euros. El gran hauria preparat 182 articles i encertat 52 vegades, amb un saldo de 13.000 euros.
 
