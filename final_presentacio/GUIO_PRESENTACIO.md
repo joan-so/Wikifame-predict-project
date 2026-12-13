@@ -54,13 +54,11 @@ Cada punt correspon a un llindar. La PR compara sensibilitat, o quantes finestre
 
 ## 8. SHAP del model global · 3:46–4:17
 
-Tornem a l’alerta encertada de la Billie Jean King Cup. Ara mirem quins senyals van fer pujar la puntuació del model global.
-
-El gràfic SHAP parteix d’un valor de referència calculat amb dades d’entrenament. Cada barra mostra quant apuja o abaixa la sortida del model una variable. La contribució més gran va ser la intensitat del trànsit la mateixa setmana de l’any anterior.
+Comparem Lionel Messi el 2 de novembre de 2025, abans del pic del dia 9. El global dona un 12,14 %, per sota del llindar del 16,70 %, i no alerta. Tampoc va alertar en cap dels set dies previs al pic. La freqüència de pics aporta el senyal positiu més gran; el trànsit respecte del dia de la setmana resta puntuació. SHAP exacte en log-odds amb 256 files d’entrenament, seed 42.
 
 ## 9. SHAP del model local d’esport · 4:17–4:44
 
-El model local d’esport va alertar sobre l’Australian Open un dia abans del pic, amb un 64,9 % de puntuació i un llindar del 18,6 %. El senyal més fort també va ser la intensitat del trànsit la mateixa setmana de l’any anterior. La freqüència de pics de l’últim any va fer baixar una mica la puntuació.
+El model local avalua la mateixa pàgina i el mateix dia. Dona un 19,33 %, supera el seu llindar del 18,64 % i anticipa el pic set dies. La freqüència de pics és el senyal positiu principal en tots dos models; en el local pesen més el tipus de tema i la intensitat recent, i el valor base també és més alt. És un exemple dels pics que el local recupera en esport, on cobreix 110 de 123 davant de 106 del global. No implica superioritat general: el global obté millor AP agregada. Mateixa mostra de referència i escala SHAP que el global.
 
 ## 10. Simulació d’una decisió editorial · 4:44–5:18
 
@@ -70,11 +68,29 @@ Cada article costa cent euros. Cada encert aporta tres-cents euros al mitjà pet
 
 ## 11. Llindars editorials a les corbes PR i ROC · 5:18–5:50
 
+Aquí veiem que el llindar per generar una alerta depèn de les necessitats de cada mitjà.
+
+El mitjà petit, com que té menys pressupost, és més exigent: utilitza un llindar del 39 % i prioritza les prediccions més fiables, encara que perdi alguns pics.
+
+El mitjà gran utilitza un llindar del 25 %. Això li permet detectar més oportunitats, però també assumir més falses alertes. Aquests llindars es van escollir amb les dades de validació.
+
+**Text anterior:**
+
 *Assenyaleu els punts dels dos mitjans a la corba PR.*
 
 Aquí situem els llindars editorials sobre les mateixes corbes de prova. Amb poc pressupost convé prioritzar la precisió. Al tall de 0,39, el mitjà petit se situa al 64 % de precisió i al 10 % de sensibilitat. El gran cobra més per encert i es pot permetre abaixar el tall a 0,25. Això implica un 39 % de precisió i un 24 % de sensibilitat. Són mètriques per finestra, abans d’aplicar les regles de publicació.
 
 ## 12. Resultats de la simulació · 5:50–6:32
+
+Amb aquests llindars, els dos mitjans obtenen un saldo positiu durant el període de prova.
+
+Més que quedar-nos amb les quantitats exactes, ens interessa aquest resultat: sota els costos i ingressos que hem suposat, els encerts compensen el cost de les accions, incloses les que fallen.
+
+El gràfic també mostra que el llindar importa: un de massa baix pot fer gastar pressupost en errors, i un de massa alt pot fer perdre oportunitats.
+
+Per tant, la simulació suggereix que el model podria ser útil per prioritzar temes, però no garanteix aquests beneficis en un mitjà real.
+
+**Text anterior:**
 
 Durant les 26 setmanes de prova, el mitjà petit hauria preparat 51 articles i encertat 23 vegades, amb un saldo de 1.800 euros. El gran hauria preparat 182 articles i encertat 52 vegades, amb un saldo de 13.000 euros.
 
