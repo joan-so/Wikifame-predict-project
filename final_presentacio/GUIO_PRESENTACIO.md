@@ -22,7 +22,8 @@ Amb el 2022 construïm l’historial, amb el 2023 i el 2024 entrenem, i el 2025 
 
 *Mostreu els cinc dominis i deixeu que el públic llegeixi els exemples.*
 
-Tenim trenta articles per domini, cent cinquanta en total. Els motius pels quals pugen les visites poden variar molt entre temes. Per això vam voler veure si un model especialitzat en cada domini millorava les prediccions.
+El nostre dataset consta de 150 pagines de la wikipedia de 5 ambits:  esport ,ciencia i tecnologia, cinema i televisio, musica i politica. 
+
 
 ## 4. Model global i models per domini · 1:28–1:58 (Joan)
 
