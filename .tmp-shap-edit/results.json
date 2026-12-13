@@ -1,0 +1,66 @@
+{
+  "global": {
+    "probability": 0.12143115043596289,
+    "raw": -1.978946837197467,
+    "base": -2.7371098675367778,
+    "columns": [
+      "peak_intensity_7",
+      "views_to_peak_threshold",
+      "weekday_traffic_ratio",
+      "recent_baseline_ratio",
+      "peak_start_rate_365d",
+      "prior_year_target_max_threshold_ratio",
+      "topic_type"
+    ],
+    "shap": [
+      0.056396363715435535,
+      0.15176290733642372,
+      -0.12176589095158355,
+      -0.0008100607590658977,
+      0.5820862695230254,
+      -0.05464384745929642,
+      0.14513728893437233
+    ],
+    "feature_values": {
+      "peak_intensity_7": 1.347074042850083,
+      "views_to_peak_threshold": 0.5693734058489318,
+      "weekday_traffic_ratio": 0.7020007487209351,
+      "recent_baseline_ratio": 0.9444745782066288,
+      "peak_start_rate_365d": 0.019178082191780823,
+      "prior_year_target_max_threshold_ratio": 0.6142636535659134,
+      "topic_type": "persona"
+    }
+  },
+  "local": {
+    "probability": 0.19327189894311414,
+    "raw": -1.4288886856303968,
+    "base": -2.5078865033150075,
+    "columns": [
+      "peak_intensity_7",
+      "views_to_peak_threshold",
+      "weekday_traffic_ratio",
+      "recent_baseline_ratio",
+      "peak_start_rate_365d",
+      "prior_year_target_max_threshold_ratio",
+      "topic_type"
+    ],
+    "shap": [
+      0.164573348512386,
+      0.1697798137651512,
+      -0.09134954002749086,
+      0.021980818976005498,
+      0.5760461996670888,
+      -0.023362123327652872,
+      0.2613293001191224
+    ],
+    "feature_values": {
+      "peak_intensity_7": 1.347074042850083,
+      "views_to_peak_threshold": 0.5693734058489318,
+      "weekday_traffic_ratio": 0.7020007487209351,
+      "recent_baseline_ratio": 0.9444745782066288,
+      "peak_start_rate_365d": 0.019178082191780823,
+      "prior_year_target_max_threshold_ratio": 0.6142636535659134,
+      "topic_type": "persona"
+    }
+  }
+}

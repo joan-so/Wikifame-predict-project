@@ -39,31 +39,39 @@ Per aixo vem fer dos models un global i un segon model que consta de 5 models lo
 
 ## 6. Resultats en els 150 articles · 1:58–2:46 (Joan)
 
-L’HistGradientBoosting global va obtenir la millor precisió mitjana, o AP, amb un 0,287. Aquesta mètrica ens ajuda a veure si les finestres en què realment comença un pic queden ben situades al rànquing de puntuacions. Només un 8,1 % de les finestres són positives.
+Hem utilitzat dos tipus de models: Gradient Boosting i Random Forest, tant globals com locals.
 
-Amb el llindar fixat, el global va anticipar 187 dels 307 episodis avaluables i els models locals en van anticipar 163. Per cobrir un episodi n’hi ha prou amb una alerta durant els set dies previs. Si mirem les alertes diàries del global, el 27,1 % van ser encertades.
+Com a baseline, hem utilitzat l’augment recent: una pauta senzilla que dona més risc quan les visites estan pujant.
 
-Una possible explicació és que, amb cinc vegades més articles, el global veu més exemples de senyals compartits entre dominis, com una pujada recent de visites.
+El Gradient Boosting global, com veiem, es el que aconsegueix l’AP més alta, es a dir, que es el que funciona millor. 
 
-## 7. Cobertura per domini · 2:46–3:20 ()
+Tot i que el baseline detecta més pics, també fa molts més avisos falsos. Així, no ens fixem només en quants pics detectem, sinó també en la qualitat dels avisos.
 
-*Assenyaleu la fila d’esport i les dues últimes columnes.*
+## 7. Cobertura per domini · 2:46–3:20 (Joan)
 
-L’esport és l’únic domini on el model local va cobrir més pics: 110 de 123, davant dels 106 del global. Si mirem l’AP, en esport el global queda lleugerament per davant. La cobertura compta episodis amb el llindar triat, mentre que l’AP resumeix el rendiment de les prediccions diàries quan variem aquest llindar.
+Ens va sobtar que el model global obtingués més bons resultats que els locals. Així, vam examinar cada àmbit idividualment.
 
-## 8. Corbes PR i ROC · 3:20–3:46 (Joan)
+Veiem que, en esport, es el unic ambit on el local anticipa més pics: 110, davant dels 106 del global.
 
-Cada punt correspon a un llindar. La PR compara sensibilitat, o quantes finestres positives detectem, i precisió, o quantes alertes encerten. La ROC compara sensibilitat i taxa de falsos positius.
+Una possible explicació és que moltes competicions segueixen dates fixes i dinàmiques semblants. Això pot facilitar la feina d’un model específic d’aquest àmbit.
 
-*Assenyaleu el punt taronja.*
+Tot i així, és una possible explicació, no una conclusió definitiva
 
-És el tall triat per F1 en validació. Amb aquest llindar detectem un 38,1 % de les finestres positives de prova.
+## 8. Corbes PR i ROC · 3:20–3:46 (Victor)
 
-## 9. SHAP del model global · 3:46–4:17
+Aquí veiem dues maneres d’avaluar el model segons el tall que escollim.
+
+La primera compara quants casos amb pic detectem amb quants dels avisos que fem són bons.
+
+La segona posa en relació quants casos amb pic detectem amb quants casos sense pic activen una falsa alarma.
+
+El punt destacat indica el tall escollit amb les dades de validació: un 16,7 %. El vam escollir segons l’F1, que combina la qualitat dels avisos amb la capacitat de detectar casos amb pic.
+
+## 9. SHAP del model global · 3:46–4:17 (Victor)
 
 Comparem Lionel Messi el 2 de novembre de 2025, abans del pic del dia 9. El global dona un 12,14 %, per sota del llindar del 16,70 %, i no alerta. Tampoc va alertar en cap dels set dies previs al pic. La freqüència de pics aporta el senyal positiu més gran; el trànsit respecte del dia de la setmana resta puntuació. SHAP exacte en log-odds amb 256 files d’entrenament, seed 42.
 
-## 10. SHAP del model local d’esport · 4:17–4:44
+## 10. SHAP del model local d’esport · 4:17–4:44 (Victor)
 
 El model local avalua la mateixa pàgina i el mateix dia. Dona un 19,33 %, supera el seu llindar del 18,64 % i anticipa el pic set dies. La freqüència de pics és el senyal positiu principal en tots dos models; en el local pesen més el tipus de tema i la intensitat recent, i el valor base també és més alt. És un exemple dels pics que el local recupera en esport, on cobreix 110 de 123 davant de 106 del global. No implica superioritat general: el global obté millor AP agregada. Mateixa mostra de referència i escala SHAP que el global.
 
@@ -73,7 +81,7 @@ Simulem com dos mitjans farien servir el model global. Cada dia revisem els teme
 
 Cada article costa cent euros. Cada encert aporta tres-cents euros al mitjà petit i sis-cents al gran. Triem per a cada mitjà el llindar que dona més saldo en validació.
 
-## 12. Llindars editorials a les corbes PR i ROC · 5:18–5:50 (Joan)
+## 12. Llindars editorials a les corbes PR i ROC · 5:18–5:50 (Victor)
 
 Aquí veiem que el llindar per generar una alerta depèn de les necessitats de cada mitjà.
 
@@ -89,22 +97,24 @@ Aquí situem els llindars editorials sobre les mateixes corbes de prova. Amb poc
 
 ## 13. Resultats de la simulació · 5:50–6:32 (Joan)
 
-Amb aquests llindars, els dos mitjans obtenen un saldo positiu durant el període de prova.
+D’aquesta simulació, ens quedem amb el fet que tots dos mitjans obtenen un saldo positiu, més que amb la quantitat exacta.
 
-Més que quedar-nos amb les quantitats exactes, ens interessa aquest resultat: sota els costos i ingressos que hem suposat, els encerts compensen el cost de les accions, incloses les que fallen.
+Els costos i els guanys són supòsits. Això no implica que passi el mateix en un mitjà de debò.
 
-El gràfic també mostra que el llindar importa: un de massa baix pot fer gastar pressupost en errors, i un de massa alt pot fer perdre oportunitats.
+També veiem que el llindar escollit és clau: si és massa baix, fem molts avisos falsos; si és massa alt, se’ns escapen pics.
 
-Per tant, la simulació suggereix que el model podria ser útil per prioritzar temes, però no garanteix aquests beneficis en un mitjà real.
+Així, la simulació apunta a una possible utilitat del model: amb uns fons limitats, ens dona una guia de quins temes poden tenir més visites.
 
-**Text anterior:**
 
-Durant les 26 setmanes de prova, el mitjà petit hauria preparat 51 articles i encertat 23 vegades, amb un saldo de 1.800 euros. El gran hauria preparat 182 articles i encertat 52 vegades, amb un saldo de 13.000 euros.
 
-*Assenyaleu els saldos i els punts de les corbes.*
+## 14. Conclusions · 6:32–7:00 (Joan)
 
-Les corbes mostren com hauria canviat el saldo a la prova amb altres talls. Un tall massa baix pot consumir pressupost en errors. Un de massa alt pot fer perdre oportunitats. Els punts marquen els talls triats en validació. Els pics són observats i els imports són supòsits.
+Com a conclusió, ens quedem amb aquestes idees.
 
-## 14. Conclusions · 6:32–7:00
+Amb el model global, hem anticipat sis de cada deu pics avaluables.
 
-El model global va anticipar sis de cada deu pics avaluables. L’esport és l’únic domini on el model local va cobrir més pics. I, a la simulació, el model va generar beneficis per als dos mitjans. Això ens dona una manera de prioritzar quins temes val la pena mirar primer quan tenim un pressupost limitat. Gràcies.
+El model global ha obtingut l’AP més alta, tot i que els models locals també han estat útils en alguns casos.
+
+Finalment, en la simulació, tots dos mitjans obtenen un saldo positiu amb els supòsits que hem definit. Això no implica que passi el mateix en un mitjà de debò.
+
+Així, el model ens dona una guia de quins temes poden tenir més visites i ens ajuda a decidir on posem l’atenció quan els fons són limitats.
