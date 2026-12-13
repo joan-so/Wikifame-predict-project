@@ -29,13 +29,13 @@ El nostre dataset consta de 150 pagines de la wikipedia de 5 ambits:  esport ,ci
 
 *Assenyaleu els quatre pics del Tour de France i els màxims dispersos de Radiohead.*
 
-Cada punt és un recompte diari. El Tour de France arriba al màxim anual al juliol els quatre anys. A Radiohead, el màxim cau en un mes diferent cada any. Per això comparem un model global amb models per domini.
+Al analitzar les dades, ens vem adonar que per cada ambit les visites canviaven bastant, i vem pensar que tenia sentit aprofitar la informacio del ambit per obtenir millors resultats
 
 ## 5. Model global i models per domini · 1:36–1:58 (Joan)
 
 *Assenyaleu les dues configuracions.*
 
-Comparem dues configuracions. El model global aprèn dels cent cinquanta articles. Amb els models locals, cada domini té un model que aprèn dels seus trenta articles. En tots dos casos vam provar HistGradientBoosting i Random Forest amb les mateixes finestres de prova.
+Per aixo vem fer dos models un global i un segon model que consta de 5 models locals, un per cada domini
 
 ## 6. Resultats en els 150 articles · 1:58–2:46 (Joan)
 
